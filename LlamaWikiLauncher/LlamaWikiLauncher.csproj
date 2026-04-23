@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyName>LlamaWikiLauncher</AssemblyName>
+    <RootNamespace>LlamaWikiLauncher</RootNamespace>
+    <Title>LLM Wiki 啟動器</Title>
+    <Description>LLM-Compiled Wiki 知識庫啟動器</Description>
+    <Version>1.0.0</Version>
+    <Company>Tonslight AI</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

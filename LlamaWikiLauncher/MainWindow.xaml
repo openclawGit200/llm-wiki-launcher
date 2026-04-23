@@ -1,0 +1,174 @@
+<Window x:Class="LlamaWikiLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LLM Wiki 知識庫 - 啟動器"
+        Width="700" Height="580"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#0F0F1A">
+
+    <Window.Resources>
+        <Style x:Key="StatusLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#CCC"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,0"/>
+        </Style>
+        <Style x:Key="StatusOK" TargetType="Ellipse">
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Height" Value="12"/>
+            <Setter Property="Fill" Value="#4CAF50"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="StatusFAIL" TargetType="Ellipse">
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Height" Value="12"/>
+            <Setter Property="Fill" Value="#E94560"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="StatusWAIT" TargetType="Ellipse">
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Height" Value="12"/>
+            <Setter Property="Fill" Value="#FFC107"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="40,30,40,30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 標題 -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="🧠 LLM-Compiled Wiki" FontSize="28" FontWeight="Bold"
+                       Foreground="White"/>
+            <TextBlock Text="知識庫系統" FontSize="14" Foreground="#888" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <!-- 狀態卡片 -->
+        <Border Grid.Row="1" Background="#16213E" CornerRadius="14"
+                Padding="20" Margin="0,16,0,0">
+            <StackPanel>
+                <TextBlock Text="依賴檢查" FontSize="14" FontWeight="SemiBold"
+                           Foreground="#E94560" Margin="0,0,0,14"/>
+
+                <!-- Python -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Ellipse x:Name="PyCircle" Style="{StaticResource StatusWAIT}" Grid.Column="0"/>
+                    <TextBlock x:Name="PyLabel" Text="Python 3.9+" Style="{StaticResource StatusLabel}" Grid.Column="1"/>
+                    <Button x:Name="PyBtn" Content="安裝" Style="{StaticResource ActionButton}"
+                            Grid.Column="2" Padding="12,6" FontSize="12" Click="InstallPython_Click"
+                            Visibility="Collapsed"/>
+                </Grid>
+
+                <!-- Ollama -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Ellipse x:Name="OllamaCircle" Style="{StaticResource StatusWAIT}" Grid.Column="0"/>
+                    <TextBlock x:Name="OllamaLabel" Text="Ollama 服務" Style="{StaticResource StatusLabel}" Grid.Column="1"/>
+                    <Button x:Name="OllamaBtn" Content="啟動" Style="{StaticResource ActionButton}"
+                            Grid.Column="2" Padding="12,6" FontSize="12" Click="StartOllama_Click"
+                            Visibility="Collapsed"/>
+                </Grid>
+
+                <!-- 模型 -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Ellipse x:Name="ModelCircle" Style="{StaticResource StatusWAIT}" Grid.Column="0"/>
+                    <TextBlock x:Name="ModelLabel" Text="qwen3:4b 模型" Style="{StaticResource StatusLabel}" Grid.Column="1"/>
+                    <Button x:Name="ModelBtn" Content="下載" Style="{StaticResource ActionButton}"
+                            Grid.Column="2" Padding="12,6" FontSize="12" Click="DownloadModel_Click"
+                            Visibility="Collapsed"/>
+                </Grid>
+
+                <!-- Python 套件 -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Ellipse x:Name="PkgCircle" Style="{StaticResource StatusWAIT}" Grid.Column="0"/>
+                    <TextBlock x:Name="PkgLabel" Text="Python 套件" Style="{StaticResource StatusLabel}" Grid.Column="1"/>
+                    <Button x:Name="PkgBtn" Content="安裝" Style="{StaticResource ActionButton}"
+                            Grid.Column="2" Padding="12,6" FontSize="12" Click="InstallPackages_Click"
+                            Visibility="Collapsed"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- 說明 -->
+        <TextBlock Grid.Row="2" Text="系統將在 Windows 內網運行，文件不會上傳至外部網路。"
+                   FontSize="11" Foreground="#666" TextWrapping="Wrap" Margin="0,12,0,0"/>
+
+        <!-- 日誌 -->
+        <Border Grid.Row="3" Background="#0D0D1A" CornerRadius="10" Margin="0,16,0,0">
+            <ScrollViewer x:Name="LogScroller" VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="LogText"
+                           FontFamily="Consolas, Courier New"
+                           FontSize="11"
+                           Foreground="#8BE9FD"
+                           Padding="12"
+                           TextWrapping="Wrap"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- 按鈕列 -->
+        <Grid Grid.Row="4" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="LaunchBtn" Content="🚀 啟動知識庫"
+                    Style="{StaticResource ActionButton}"
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    Click="Launch_Click"
+                    IsEnabled="False"/>
+
+            <Button Content="⚙️ 重新檢查"
+                    Grid.Column="1"
+                    Padding="16,8"
+                    FontSize="12"
+                    Background="#1E3A5F"
+                    Foreground="#AAA"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="RefreshAll_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+
+        <!-- 版本 -->
+        <TextBlock Grid.Row="5" Text="v1.0 · LLM-Compiled Wiki"
+                   FontSize="10" Foreground="#444" HorizontalAlignment="Right" Margin="0,8,0,0"/>
+    </Grid>
+</Window>
